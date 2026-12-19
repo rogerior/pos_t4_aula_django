@@ -24,6 +24,12 @@ from rest_framework import permissions
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
 
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+    TokenVerifyView
+)
+
 
 router = routers.DefaultRouter()
 router.register(r"empresa", EmpresaViewSet)
@@ -53,4 +59,8 @@ urlpatterns = [
     path("soma/v1/<int:numero1>/<int:numero2>/", soma_view, name="soma_v1"),
     path("soma/v2/", soma_formato2, name="soma_v2"),
     path("soma/v3/", SomaView.as_view(), name="soma_v3"),
+    
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('api/token/verify/', TokenVerifyView.as_view(), name='token_verify'),
 ]

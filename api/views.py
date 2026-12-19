@@ -11,6 +11,11 @@ from drf_yasg.utils import swagger_auto_schema
 class EmpresaViewSet(viewsets.ModelViewSet):
     queryset = Empresa.objects.all()
     serializer_class = EmpresaSerializer
+    
+    filterset_fields = ["nome", "telefone"]            # filtro exato
+    search_fields = ["nome", "telefone"]               # busca por texto
+    ordering_fields = ["id", "nome", "telefone"]       # ordenação permitida
+    ordering = ["id"]                                  # ordem padrão
 
 
 @api_view(["GET"])
