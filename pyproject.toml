@@ -1,0 +1,10 @@
+[project]
+name = "pos-t4-aula-django"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "djangorestframework>=3.18.3",
+    "drf-yasg>=1.21.18",
+]
